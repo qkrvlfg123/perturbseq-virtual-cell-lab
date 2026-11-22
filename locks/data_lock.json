@@ -1,0 +1,41 @@
+{
+  "created": "2026-11-22",
+  "raw": {
+    "file": "norman2019.h5ad",
+    "url": "https://zenodo.org/records/7041849/files/NormanWeissman2019_filtered.h5ad?download=1",
+    "md5": "c870e6967d91c017d9da827bab183cd6",
+    "sha256": "efde6f5301fe256725dce1d980f37bd96a13481a9a16135515897368e631affc"
+  },
+  "genesets": {
+    "MSigDB_Hallmark_2020": {
+      "file": "MSigDB_Hallmark_2020.json",
+      "sha256": "1b2275ca9209217a04c992b12faf93b84e181c7157f45dc1df56833b239f67b5",
+      "source": "Enrichr via gseapy.get_library",
+      "fetched": "2026-11-22"
+    },
+    "GO_Biological_Process_2023": {
+      "file": "GO_Biological_Process_2023.json",
+      "sha256": "7fd3eccff80e197540cc4cdb82926c5eba796b6886f166e2eda108224eab0fac",
+      "source": "Enrichr via gseapy.get_library",
+      "fetched": "2026-11-22"
+    },
+    "LINCS_L1000_Chem_Pert_Consensus_Sigs": {
+      "file": "LINCS_L1000_Chem_Pert_Consensus_Sigs.json",
+      "sha256": "97fd56ae7cbd3ff1e2c8c411b32ca863e88ebfc98cc26938ac5197899726402d",
+      "source": "Enrichr via gseapy.get_library",
+      "fetched": "2026-11-22"
+    },
+    "LINCS_L1000_Chem_Pert_up": {
+      "file": "LINCS_L1000_Chem_Pert_up.json",
+      "sha256": "7cbaac0033f0cff8e9669917c23cb143f20f2b66878ad31a34792f4ee4e8f4f7",
+      "source": "Enrichr via gseapy.get_library",
+      "fetched": "2026-11-22"
+    },
+    "LINCS_L1000_Chem_Pert_down": {
+      "file": "LINCS_L1000_Chem_Pert_down.json",
+      "sha256": "baa1cbb890a2ae5cb2e747d2207a648ec208cc2b63dbd16039b5e24492b2d52a",
+      "source": "Enrichr via gseapy.get_library",
+      "fetched": "2026-11-22"
+    }
+  }
+}

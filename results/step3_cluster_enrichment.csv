@@ -1,0 +1,201 @@
+cluster,library,direction,term,overlap,padj
+1,MSigDB_Hallmark_2020,up,Myc Targets V1,32/194,2.5099713837510497e-32
+1,MSigDB_Hallmark_2020,up,E2F Targets,14/194,6.730532155755702e-09
+1,MSigDB_Hallmark_2020,up,Myc Targets V2,9/57,6.730532155755702e-09
+1,MSigDB_Hallmark_2020,up,mTORC1 Signaling,11/188,2.4779869244353163e-06
+1,MSigDB_Hallmark_2020,up,Oxidative Phosphorylation,7/181,0.003888826050667797
+1,MSigDB_Hallmark_2020,down,heme Metabolism,10/173,4.4479216653036954e-05
+1,MSigDB_Hallmark_2020,down,Interferon Gamma Response,7/120,0.0008762877132563271
+1,MSigDB_Hallmark_2020,down,Hypoxia,6/128,0.00663399877433773
+1,MSigDB_Hallmark_2020,down,Interferon Alpha Response,4/66,0.016577146761861998
+1,MSigDB_Hallmark_2020,down,TGF-beta Signaling,3/44,0.029766367498959567
+1,GO_Biological_Process_2023,up,Chaperone-Mediated Protein Complex Assembly (GO:0051131),5/18,0.00018120067557499166
+1,GO_Biological_Process_2023,up,7-Methylguanosine Cap Hypermethylation (GO:0036261),3/7,0.003311808079110856
+1,GO_Biological_Process_2023,up,Ribosome Biogenesis (GO:0042254),8/142,0.003311808079110856
+1,GO_Biological_Process_2023,up,U2-type Prespliceosome Assembly (GO:1903241),4/23,0.003311808079110856
+1,GO_Biological_Process_2023,up,Ribonucleoprotein Complex Biogenesis (GO:0022613),7/111,0.003311808079110856
+1,GO_Biological_Process_2023,down,Positive Regulation Of Response To External Stimulus (GO:0032103),6/62,0.008643727273355526
+1,GO_Biological_Process_2023,down,Positive Regulation Of Interleukin-6 Production (GO:0032755),4/27,0.010110264292476601
+1,GO_Biological_Process_2023,down,Positive Regulation Of Endocytosis (GO:0045807),5/47,0.010110264292476601
+1,GO_Biological_Process_2023,down,Positive Regulation Of Defense Response (GO:0031349),5/54,0.010110264292476601
+1,GO_Biological_Process_2023,down,Microglial Cell Activation (GO:0001774),3/10,0.010110264292476601
+2,MSigDB_Hallmark_2020,up,Apical Junction,6/113,0.003209134049737285
+2,MSigDB_Hallmark_2020,up,Complement,6/118,0.003209134049737285
+2,MSigDB_Hallmark_2020,up,Interferon Gamma Response,6/120,0.003209134049737285
+2,MSigDB_Hallmark_2020,up,Epithelial Mesenchymal Transition,5/74,0.003209134049737285
+2,MSigDB_Hallmark_2020,up,KRAS Signaling Up,5/84,0.0035669954867277674
+2,MSigDB_Hallmark_2020,down,Myc Targets V1,29/194,1.0171869883670647e-27
+2,MSigDB_Hallmark_2020,down,E2F Targets,16/194,5.587239313321819e-11
+2,MSigDB_Hallmark_2020,down,Myc Targets V2,9/57,7.890968734334271e-09
+2,MSigDB_Hallmark_2020,down,heme Metabolism,10/173,1.1456767925782246e-05
+2,MSigDB_Hallmark_2020,down,mTORC1 Signaling,9/188,0.0001459965005865346
+2,GO_Biological_Process_2023,up,Actin Nucleation (GO:0045010),4/13,0.0008304363580510121
+2,GO_Biological_Process_2023,up,Arp2/3 Complex-Mediated Actin Nucleation (GO:0034314),4/13,0.0008304363580510121
+2,GO_Biological_Process_2023,up,Positive Regulation Of Interleukin-6 Production (GO:0032755),5/27,0.0008304363580510121
+2,GO_Biological_Process_2023,up,Actin Filament Organization (GO:0007015),7/81,0.0009028995561733434
+2,GO_Biological_Process_2023,up,Phagocytosis (GO:0006909),5/39,0.0016950548173315044
+2,GO_Biological_Process_2023,down,Hydrogen Peroxide Catabolic Process (GO:0042744),6/13,2.703544789567496e-07
+2,GO_Biological_Process_2023,down,Carbon Dioxide Transport (GO:0015670),4/7,3.1360338623553065e-05
+2,GO_Biological_Process_2023,down,Oxygen Transport (GO:0015671),4/7,3.1360338623553065e-05
+2,GO_Biological_Process_2023,down,Gas Transport (GO:0015669),4/8,4.674710608663439e-05
+2,GO_Biological_Process_2023,down,Pyruvate Metabolic Process (GO:0006090),5/29,0.0004347513618978519
+3,MSigDB_Hallmark_2020,up,Apical Junction,9/113,1.0487989841820324e-05
+3,MSigDB_Hallmark_2020,up,Epithelial Mesenchymal Transition,5/74,0.005456350552663632
+3,MSigDB_Hallmark_2020,up,Interferon Gamma Response,5/120,0.032093212994926484
+3,MSigDB_Hallmark_2020,up,E2F Targets,5/194,0.09831278022580446
+3,MSigDB_Hallmark_2020,up,Interferon Alpha Response,3/66,0.09831278022580446
+3,MSigDB_Hallmark_2020,down,heme Metabolism,22/173,4.590630332456387e-19
+3,MSigDB_Hallmark_2020,down,Estrogen Response Late,5/117,0.03403825620674021
+3,MSigDB_Hallmark_2020,down,UV Response Up,5/120,0.03403825620674021
+3,MSigDB_Hallmark_2020,down,DNA Repair,5/142,0.05220158820105373
+3,MSigDB_Hallmark_2020,down,p53 Pathway,5/151,0.053869234417613196
+3,GO_Biological_Process_2023,up,Cellular Response To Zinc Ion (GO:0071294),5/8,1.5232299569985543e-06
+3,GO_Biological_Process_2023,up,Cellular Response To Copper Ion (GO:0071280),5/10,3.3833270140656957e-06
+3,GO_Biological_Process_2023,up,Response To Copper Ion (GO:0046688),5/11,4.108588409238173e-06
+3,GO_Biological_Process_2023,up,Response To Zinc Ion (GO:0010043),5/12,5.248508675578918e-06
+3,GO_Biological_Process_2023,up,Positive Regulation Of Response To External Stimulus (GO:0032103),7/62,0.00011172909450238803
+3,GO_Biological_Process_2023,down,Carbon Dioxide Transport (GO:0015670),6/7,1.4202312599641301e-09
+3,GO_Biological_Process_2023,down,Gas Transport (GO:0015669),6/8,2.821863287656618e-09
+3,GO_Biological_Process_2023,down,Hydrogen Peroxide Catabolic Process (GO:0042744),6/13,1.115684401682794e-07
+3,GO_Biological_Process_2023,down,Oxygen Transport (GO:0015671),5/7,1.3709627588009647e-07
+3,GO_Biological_Process_2023,down,One-Carbon Compound Transport (GO:0019755),6/19,1.0175327645299771e-06
+4,MSigDB_Hallmark_2020,up,mTORC1 Signaling,10/188,0.0001144435164102588
+4,MSigDB_Hallmark_2020,up,Epithelial Mesenchymal Transition,6/74,0.0005859204213736605
+4,MSigDB_Hallmark_2020,up,Unfolded Protein Response,5/102,0.014298881779949589
+4,MSigDB_Hallmark_2020,up,p53 Pathway,6/151,0.014298881779949589
+4,MSigDB_Hallmark_2020,up,Fatty Acid Metabolism,5/115,0.019403726040345792
+4,MSigDB_Hallmark_2020,down,heme Metabolism,16/173,1.6694184164989168e-11
+4,MSigDB_Hallmark_2020,down,Oxidative Phosphorylation,9/181,0.00023800958543026881
+4,MSigDB_Hallmark_2020,down,Adipogenesis,6/159,0.018545273183230356
+4,MSigDB_Hallmark_2020,down,Myc Targets V1,6/194,0.03722776512751594
+4,MSigDB_Hallmark_2020,down,Coagulation,3/55,0.06032610760708856
+4,GO_Biological_Process_2023,up,Regulation Of Translation (GO:0006417),11/165,2.591114925168113e-05
+4,GO_Biological_Process_2023,up,Cytoplasmic Translation (GO:0002181),9/90,2.591114925168113e-05
+4,GO_Biological_Process_2023,up,Macromolecule Biosynthetic Process (GO:0009059),11/163,2.591114925168113e-05
+4,GO_Biological_Process_2023,up,Translation (GO:0006412),11/209,0.000169518112292059
+4,GO_Biological_Process_2023,up,Positive Regulation Of Amide Metabolic Process (GO:0034250),7/66,0.000169518112292059
+4,GO_Biological_Process_2023,down,Hydrogen Peroxide Catabolic Process (GO:0042744),5/13,2.3965682206549547e-05
+4,GO_Biological_Process_2023,down,Oxygen Transport (GO:0015671),4/7,2.877827481472759e-05
+4,GO_Biological_Process_2023,down,Carbon Dioxide Transport (GO:0015670),4/7,2.877827481472759e-05
+4,GO_Biological_Process_2023,down,Gas Transport (GO:0015669),4/8,4.289816771123784e-05
+4,GO_Biological_Process_2023,down,Aerobic Electron Transport Chain (GO:0019646),7/64,9.135694330904527e-05
+5,MSigDB_Hallmark_2020,up,heme Metabolism,25/173,3.1480054477417596e-23
+5,MSigDB_Hallmark_2020,up,Hypoxia,6/128,0.007639150103782841
+5,MSigDB_Hallmark_2020,up,UV Response Up,6/120,0.007639150103782841
+5,MSigDB_Hallmark_2020,up,mTORC1 Signaling,5/188,0.17552397936631264
+5,MSigDB_Hallmark_2020,up,Fatty Acid Metabolism,3/115,0.2938353771231561
+5,MSigDB_Hallmark_2020,down,Myc Targets V1,24/194,1.324998199055441e-20
+5,MSigDB_Hallmark_2020,down,Myc Targets V2,8/57,3.0595726208903014e-07
+5,MSigDB_Hallmark_2020,down,E2F Targets,9/194,0.000330415564440885
+5,MSigDB_Hallmark_2020,down,mTORC1 Signaling,8/188,0.0012883189034084653
+5,MSigDB_Hallmark_2020,down,Apical Junction,6/113,0.0022303335968195596
+5,GO_Biological_Process_2023,up,Hydrogen Peroxide Catabolic Process (GO:0042744),8/13,1.2994785014836604e-11
+5,GO_Biological_Process_2023,up,Oxygen Transport (GO:0015671),6/7,4.1902832821190777e-10
+5,GO_Biological_Process_2023,up,Carbon Dioxide Transport (GO:0015670),6/7,4.1902832821190777e-10
+5,GO_Biological_Process_2023,up,Gas Transport (GO:0015669),6/8,1.2488536436303774e-09
+5,GO_Biological_Process_2023,up,One-Carbon Compound Transport (GO:0019755),7/19,1.2852280036595569e-08
+5,GO_Biological_Process_2023,down,Regulation Of Interleukin-12 Production (GO:0032655),6/20,8.373030912395413e-06
+5,GO_Biological_Process_2023,down,Positive Regulation Of Mononuclear Cell Migration (GO:0071677),4/11,0.0004140024374481412
+5,GO_Biological_Process_2023,down,U2-type Prespliceosome Assembly (GO:1903241),5/23,0.0004140024374481412
+5,GO_Biological_Process_2023,down,Positive Regulation Of Smooth Muscle Cell Migration (GO:0014911),3/4,0.0004959486534942583
+5,GO_Biological_Process_2023,down,Positive Regulation Of Interleukin-12 Production (GO:0032735),4/14,0.0007394869248394775
+6,MSigDB_Hallmark_2020,up,TNF-alpha Signaling via NF-kB,7/130,0.0009711196208890986
+6,MSigDB_Hallmark_2020,up,heme Metabolism,8/173,0.0009711196208890986
+6,MSigDB_Hallmark_2020,up,p53 Pathway,8/151,0.0009711196208890986
+6,MSigDB_Hallmark_2020,up,Myogenesis,5/107,0.014584411507081788
+6,MSigDB_Hallmark_2020,up,Inflammatory Response,4/86,0.03454123633614335
+6,MSigDB_Hallmark_2020,down,Myc Targets V1,33/194,7.901897799334094e-34
+6,MSigDB_Hallmark_2020,down,E2F Targets,18/194,2.6600388216375836e-13
+6,MSigDB_Hallmark_2020,down,Myc Targets V2,10/57,2.738385312206337e-10
+6,MSigDB_Hallmark_2020,down,mTORC1 Signaling,11/188,2.819778224357429e-06
+6,MSigDB_Hallmark_2020,down,G2-M Checkpoint,10/184,1.5558035260187574e-05
+6,GO_Biological_Process_2023,up,Cellular Response To Oxygen-Containing Compound (GO:1901701),9/204,0.018467836782425324
+6,GO_Biological_Process_2023,up,Positive Regulation Of Defense Response (GO:0031349),5/54,0.018467836782425324
+6,GO_Biological_Process_2023,up,Regulation Of Cell Population Proliferation (GO:0042127),13/422,0.018467836782425324
+6,GO_Biological_Process_2023,up,Regulation Of I-kappaB kinase/NF-kappaB Signaling (GO:0043122),8/165,0.018467836782425324
+6,GO_Biological_Process_2023,up,Cellular Response To Organonitrogen Compound (GO:0071417),5/59,0.022650142784164166
+6,GO_Biological_Process_2023,down,7-Methylguanosine Cap Hypermethylation (GO:0036261),4/7,5.6265517725042434e-05
+6,GO_Biological_Process_2023,down,RNA Capping (GO:0036260),4/7,5.6265517725042434e-05
+6,GO_Biological_Process_2023,down,U2-type Prespliceosome Assembly (GO:1903241),5/23,0.0002552455676379674
+6,GO_Biological_Process_2023,down,Positive Regulation Of Cysteine-Type Endopeptidase Activity Involved In Apoptotic Process (GO:0043280),7/75,0.00047660964864901754
+6,GO_Biological_Process_2023,down,Spliceosomal Complex Assembly (GO:0000245),6/56,0.0009230541442431526
+7,MSigDB_Hallmark_2020,up,Allograft Rejection,4/93,0.110597863946329
+7,MSigDB_Hallmark_2020,up,Coagulation,3/55,0.110597863946329
+7,MSigDB_Hallmark_2020,up,Myc Targets V1,6/194,0.110597863946329
+7,MSigDB_Hallmark_2020,up,Adipogenesis,4/159,0.20668024363748144
+7,MSigDB_Hallmark_2020,up,TGF-beta Signaling,2/44,0.20668024363748144
+7,MSigDB_Hallmark_2020,down,Myc Targets V1,19/194,3.140206527580074e-14
+7,MSigDB_Hallmark_2020,down,Oxidative Phosphorylation,13/181,3.5262227994079843e-08
+7,MSigDB_Hallmark_2020,down,E2F Targets,11/194,4.838914680229403e-06
+7,MSigDB_Hallmark_2020,down,mTORC1 Signaling,9/188,0.0001663930705214181
+7,MSigDB_Hallmark_2020,down,G2-M Checkpoint,7/184,0.004581683951658241
+7,GO_Biological_Process_2023,up,Cytoplasmic Translation (GO:0002181),29/90,5.466511849601118e-37
+7,GO_Biological_Process_2023,up,Macromolecule Biosynthetic Process (GO:0009059),33/163,2.127549678902887e-35
+7,GO_Biological_Process_2023,up,Peptide Biosynthetic Process (GO:0043043),30/132,1.1156095835897718e-33
+7,GO_Biological_Process_2023,up,Translation (GO:0006412),31/209,7.083047378197802e-29
+7,GO_Biological_Process_2023,up,Gene Expression (GO:0010467),30/256,8.663366378710628e-25
+7,GO_Biological_Process_2023,down,Aerobic Electron Transport Chain (GO:0019646),11/64,1.4082958074204066e-09
+7,GO_Biological_Process_2023,down,Mitochondrial ATP Synthesis Coupled Electron Transport (GO:0042775),11/65,1.4082958074204066e-09
+7,GO_Biological_Process_2023,down,Cellular Respiration (GO:0045333),11/78,7.48196992228343e-09
+7,GO_Biological_Process_2023,down,"Mitochondrial Electron Transport, NADH To Ubiquinone (GO:0006120)",8/34,4.250862613228218e-08
+7,GO_Biological_Process_2023,down,Proton Motive Force-Driven Mitochondrial ATP Synthesis (GO:0042776),8/41,1.7080302018095235e-07
+8,MSigDB_Hallmark_2020,up,Oxidative Phosphorylation,9/181,0.0005870903107279964
+8,MSigDB_Hallmark_2020,up,heme Metabolism,7/173,0.00947581668968242
+8,MSigDB_Hallmark_2020,up,Myogenesis,5/107,0.021802958616647522
+8,MSigDB_Hallmark_2020,up,Complement,4/118,0.10145009046275712
+8,MSigDB_Hallmark_2020,up,UV Response Up,4/120,0.10145009046275712
+8,MSigDB_Hallmark_2020,down,Myc Targets V1,12/194,1.9330833383809773e-06
+8,MSigDB_Hallmark_2020,down,Estrogen Response Late,6/117,0.006911521816323535
+8,MSigDB_Hallmark_2020,down,Cholesterol Homeostasis,4/57,0.014360141027673572
+8,MSigDB_Hallmark_2020,down,Estrogen Response Early,5/118,0.025093317337041232
+8,MSigDB_Hallmark_2020,down,Allograft Rejection,4/93,0.051005727369713864
+8,GO_Biological_Process_2023,up,Aerobic Electron Transport Chain (GO:0019646),5/64,0.04070753673213832
+8,GO_Biological_Process_2023,up,Regulation Of Blood Vessel Endothelial Cell Migration (GO:0043535),4/36,0.04070753673213832
+8,GO_Biological_Process_2023,up,"Mitochondrial Electron Transport, NADH To Ubiquinone (GO:0006120)",4/34,0.04070753673213832
+8,GO_Biological_Process_2023,up,Mitochondrial ATP Synthesis Coupled Electron Transport (GO:0042775),5/65,0.04070753673213832
+8,GO_Biological_Process_2023,up,Gland Morphogenesis (GO:0022612),2/3,0.04070753673213832
+8,GO_Biological_Process_2023,down,Cytoplasmic Translation (GO:0002181),26/90,2.4396409106086276e-31
+8,GO_Biological_Process_2023,down,Macromolecule Biosynthetic Process (GO:0009059),27/163,8.431051049555594e-26
+8,GO_Biological_Process_2023,down,Peptide Biosynthetic Process (GO:0043043),25/132,2.0811347126584073e-25
+8,GO_Biological_Process_2023,down,Translation (GO:0006412),28/209,1.765286558246807e-24
+8,GO_Biological_Process_2023,down,Gene Expression (GO:0010467),26/256,1.7364104611371627e-19
+9,MSigDB_Hallmark_2020,up,Myc Targets V1,14/194,2.1130381983582593e-08
+9,MSigDB_Hallmark_2020,up,Interferon Alpha Response,8/66,1.196299153683341e-06
+9,MSigDB_Hallmark_2020,up,Interferon Gamma Response,9/120,7.614227927287287e-06
+9,MSigDB_Hallmark_2020,up,Allograft Rejection,6/93,0.0009156762496440095
+9,MSigDB_Hallmark_2020,up,Myc Targets V2,5/57,0.0009156762496440095
+9,MSigDB_Hallmark_2020,down,heme Metabolism,9/173,0.0003642516391729702
+9,MSigDB_Hallmark_2020,down,Complement,6/118,0.0047067299396146844
+9,MSigDB_Hallmark_2020,down,UV Response Up,6/120,0.0047067299396146844
+9,MSigDB_Hallmark_2020,down,Hypoxia,5/128,0.03175909559300689
+9,MSigDB_Hallmark_2020,down,TGF-beta Signaling,3/44,0.03571964099875148
+9,GO_Biological_Process_2023,up,Regulation Of Endopeptidase Activity (GO:0052548),5/29,0.0031662655323848043
+9,GO_Biological_Process_2023,up,Negative Regulation Of Cell Population Proliferation (GO:0008285),10/207,0.0032839888418415065
+9,GO_Biological_Process_2023,up,Response To Interferon-Beta (GO:0035456),4/18,0.0037282928141593084
+9,GO_Biological_Process_2023,up,Interferon-Mediated Signaling Pathway (GO:0140888),4/25,0.011065536217781662
+9,GO_Biological_Process_2023,up,Protein Localization To Mitochondrion (GO:0070585),3/10,0.011654969203171215
+9,GO_Biological_Process_2023,down,Regulation Of Interleukin-6 Production (GO:0032675),6/42,0.000384214956959156
+9,GO_Biological_Process_2023,down,Positive Regulation Of Response To External Stimulus (GO:0032103),7/62,0.000384214956959156
+9,GO_Biological_Process_2023,down,Positive Regulation Of Inflammatory Response (GO:0050729),6/43,0.000384214956959156
+9,GO_Biological_Process_2023,down,Positive Regulation Of Endocytosis (GO:0045807),6/47,0.0004374099237382805
+9,GO_Biological_Process_2023,down,Positive Regulation Of Interleukin-6 Production (GO:0032755),5/27,0.0004374099237382805
+10,MSigDB_Hallmark_2020,up,Myc Targets V1,15/194,1.5902529876540528e-09
+10,MSigDB_Hallmark_2020,up,E2F Targets,13/194,1.0069176460448532e-07
+10,MSigDB_Hallmark_2020,up,heme Metabolism,11/173,1.867504518677916e-06
+10,MSigDB_Hallmark_2020,up,Myc Targets V2,6/57,6.093062641919404e-05
+10,MSigDB_Hallmark_2020,up,G2-M Checkpoint,7/184,0.005616257747193974
+10,MSigDB_Hallmark_2020,down,Epithelial Mesenchymal Transition,7/74,7.404183714377396e-05
+10,MSigDB_Hallmark_2020,down,Complement,7/118,0.0008108056669345093
+10,MSigDB_Hallmark_2020,down,Interferon Alpha Response,5/66,0.002188495006545525
+10,MSigDB_Hallmark_2020,down,Apical Junction,6/113,0.0026330327184675355
+10,MSigDB_Hallmark_2020,down,Interferon Gamma Response,6/120,0.0029096148717618047
+10,GO_Biological_Process_2023,up,Hydrogen Peroxide Catabolic Process (GO:0042744),5/13,3.174573238453219e-05
+10,GO_Biological_Process_2023,up,Carbon Dioxide Transport (GO:0015670),4/7,3.812065114120522e-05
+10,GO_Biological_Process_2023,up,Oxygen Transport (GO:0015671),4/7,3.812065114120522e-05
+10,GO_Biological_Process_2023,up,Gas Transport (GO:0015669),4/8,5.6824326560399886e-05
+10,GO_Biological_Process_2023,up,Positive Regulation Of Cell Death (GO:0010942),5/29,0.0005284702183548739
+10,GO_Biological_Process_2023,down,Positive Regulation Of Response To External Stimulus (GO:0032103),7/62,0.000700400955732963
+10,GO_Biological_Process_2023,down,Arp2/3 Complex-Mediated Actin Nucleation (GO:0034314),4/13,0.0010040982438280868
+10,GO_Biological_Process_2023,down,Actin Nucleation (GO:0045010),4/13,0.0010040982438280868
+10,GO_Biological_Process_2023,down,Positive Regulation Of Defense Response (GO:0031349),6/54,0.0012650918817868762
+10,GO_Biological_Process_2023,down,Regulation Of Interleukin-6 Production (GO:0032675),5/42,0.003415877987466343

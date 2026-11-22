@@ -1,0 +1,8 @@
+.venv/
+data/
+__pycache__/
+*.h5ad
+*.parquet
+results/*.csv.gz
+.ipynb_checkpoints/
+results/run_all.log

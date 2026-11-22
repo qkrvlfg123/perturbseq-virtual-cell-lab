@@ -1,0 +1,255 @@
+{
+  "n_doubles_evaluable": 131,
+  "n_reliable_doubles(split_half_r>=0.5)": 129,
+  "median_metrics": {
+    "무변화": {
+      "r_all": NaN,
+      "r_top20": NaN,
+      "mse": 0.037
+    },
+    "평균 서명": {
+      "r_all": 0.6704,
+      "r_top20": 0.7372,
+      "mse": 0.0222
+    },
+    "덧셈 A+B": {
+      "r_all": 0.9103,
+      "r_top20": 0.9695,
+      "mse": 0.0075
+    },
+    "공통 반응 1회 덧셈 A+B−μ": {
+      "r_all": 0.8394,
+      "r_top20": 0.9486,
+      "mse": 0.0116
+    },
+    "보정 덧셈 α(A+B)": {
+      "r_all": 0.9103,
+      "r_top20": 0.9695,
+      "mse": 0.0064
+    },
+    "천장(다른 절반)": {
+      "r_all": 0.9411,
+      "r_top20": 0.9932,
+      "mse": 0.0032
+    }
+  },
+  "frac_pairs_additive_beats_mean_r_all": 1.0,
+  "alpha_global": 0.8026564661538346,
+  "c_sum_median": 1.6189651078538971,
+  "r2_linear_median": 0.871777520384796,
+  "top_synergy": {
+    "CNN1_UBASH3A": {
+      "c1": 1.507,
+      "c2": 1.765,
+      "c_sum": 3.272,
+      "r2_linear": 0.741
+    },
+    "FEV_CBFA2T3": {
+      "c1": 1.477,
+      "c2": 1.725,
+      "c_sum": 3.202,
+      "r2_linear": 0.75
+    },
+    "FEV_ISL2": {
+      "c1": 1.214,
+      "c2": 1.622,
+      "c_sum": 2.836,
+      "r2_linear": 0.834
+    },
+    "CBL_UBASH3B": {
+      "c1": 1.027,
+      "c2": 1.674,
+      "c_sum": 2.701,
+      "r2_linear": 0.839
+    },
+    "PTPN12_UBASH3A": {
+      "c1": 1.785,
+      "c2": 0.885,
+      "c_sum": 2.67,
+      "r2_linear": 0.803
+    },
+    "UBASH3B_CNN1": {
+      "c1": 1.366,
+      "c2": 1.195,
+      "c_sum": 2.561,
+      "r2_linear": 0.879
+    },
+    "DUSP9_SNAI1": {
+      "c1": 0.776,
+      "c2": 1.781,
+      "c_sum": 2.557,
+      "r2_linear": 0.816
+    },
+    "TGFBR2_C19orf26": {
+      "c1": 0.706,
+      "c2": 1.689,
+      "c_sum": 2.395,
+      "r2_linear": 0.688
+    }
+  },
+  "top_buffering": {
+    "UBASH3B_OSR2": {
+      "c1": 0.063,
+      "c2": 0.493,
+      "c_sum": 0.556,
+      "r2_linear": 0.719
+    },
+    "DUSP9_MAPK1": {
+      "c1": 0.409,
+      "c2": 0.269,
+      "c_sum": 0.678,
+      "r2_linear": 0.707
+    },
+    "PTPN12_OSR2": {
+      "c1": 0.421,
+      "c2": 0.456,
+      "c_sum": 0.877,
+      "r2_linear": 0.598
+    },
+    "SET_CEBPE": {
+      "c1": 0.625,
+      "c2": 0.31,
+      "c_sum": 0.935,
+      "r2_linear": 0.831
+    },
+    "MAP2K6_SPI1": {
+      "c1": 0.487,
+      "c2": 0.462,
+      "c_sum": 0.949,
+      "r2_linear": 0.741
+    },
+    "IGDCC3_MAPK1": {
+      "c1": 0.546,
+      "c2": 0.445,
+      "c_sum": 0.991,
+      "r2_linear": 0.75
+    },
+    "CEBPB_CEBPA": {
+      "c1": 0.162,
+      "c2": 0.83,
+      "c_sum": 0.992,
+      "r2_linear": 0.937
+    },
+    "CEBPE_KLF1": {
+      "c1": 0.237,
+      "c2": 0.775,
+      "c_sum": 1.012,
+      "r2_linear": 0.771
+    }
+  },
+  "top_neomorphic(low_r2)": {
+    "BCL2L11_TGFBR2": {
+      "c1": 0.464,
+      "c2": 1.007,
+      "c_sum": 1.471,
+      "r2_linear": 0.541
+    },
+    "PTPN12_OSR2": {
+      "c1": 0.421,
+      "c2": 0.456,
+      "c_sum": 0.877,
+      "r2_linear": 0.598
+    },
+    "PLK4_STIL": {
+      "c1": 0.167,
+      "c2": 1.342,
+      "c_sum": 1.509,
+      "r2_linear": 0.617
+    },
+    "CBL_UBASH3A": {
+      "c1": 1.391,
+      "c2": 0.583,
+      "c_sum": 1.974,
+      "r2_linear": 0.623
+    },
+    "C3orf72_FOXL2": {
+      "c1": 0.779,
+      "c2": 0.367,
+      "c_sum": 1.146,
+      "r2_linear": 0.669
+    },
+    "TGFBR2_C19orf26": {
+      "c1": 0.706,
+      "c2": 1.689,
+      "c_sum": 2.395,
+      "r2_linear": 0.688
+    },
+    "DUSP9_MAPK1": {
+      "c1": 0.409,
+      "c2": 0.269,
+      "c_sum": 0.678,
+      "r2_linear": 0.707
+    },
+    "UBASH3B_OSR2": {
+      "c1": 0.063,
+      "c2": 0.493,
+      "c_sum": 0.556,
+      "r2_linear": 0.719
+    }
+  },
+  "top_dominant": {
+    "TGFBR2_PRTG": {
+      "c1": 0.032,
+      "c2": 1.057,
+      "dominance_log2": -5.037,
+      "r2_linear": 0.928
+    },
+    "ETS2_MAPK1": {
+      "c1": -0.134,
+      "c2": 1.548,
+      "dominance_log2": -3.531,
+      "r2_linear": 0.922
+    },
+    "FOSB_CEBPE": {
+      "c1": 0.14,
+      "c2": 1.223,
+      "dominance_log2": -3.128,
+      "r2_linear": 0.93
+    },
+    "PLK4_STIL": {
+      "c1": 0.167,
+      "c2": 1.342,
+      "dominance_log2": -3.005,
+      "r2_linear": 0.617
+    },
+    "UBASH3B_OSR2": {
+      "c1": 0.063,
+      "c2": 0.493,
+      "dominance_log2": -2.978,
+      "r2_linear": 0.719
+    },
+    "CEBPB_CEBPA": {
+      "c1": 0.162,
+      "c2": 0.83,
+      "dominance_log2": -2.355,
+      "r2_linear": 0.937
+    },
+    "JUN_CEBPA": {
+      "c1": 0.274,
+      "c2": 1.063,
+      "dominance_log2": -1.956,
+      "r2_linear": 0.94
+    },
+    "UBASH3B_UBASH3A": {
+      "c1": 1.221,
+      "c2": 0.333,
+      "dominance_log2": 1.876,
+      "r2_linear": 0.876
+    }
+  },
+  "worst_pair": "BCL2L11_TGFBR2",
+  "worst_pair_top_residual_genes": {
+    "CTSL": -0.209,
+    "HBZ": 0.17,
+    "KCNH2": -0.127,
+    "TIMM10": 0.126,
+    "AC079466.1": -0.125,
+    "VIM": -0.117,
+    "HBG2": 0.113,
+    "HBG1": 0.113,
+    "GADD45A": 0.111,
+    "HBA1": 0.108,
+    "GTF3C6": 0.107,
+    "WDR18": 0.104
+  }
+}

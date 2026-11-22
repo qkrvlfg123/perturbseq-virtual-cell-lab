@@ -1,0 +1,120 @@
+{
+  "raw": {
+    "n_cells": 111445,
+    "n_genes": 33694
+  },
+  "missing": {
+    "obs_nan_by_column": {},
+    "unlabeled_cells": 0,
+    "label_vs_nperts_mismatch": 0,
+    "good_coverage_false": 6938,
+    "guide_id_parts_differ": 630,
+    "guide_id_parts_differ_in_target": 0,
+    "x_has_nan": false
+  },
+  "outliers": {
+    "rule": "log1p 척도 중앙값 ± 5·MAD (미토콘드리아는 위쪽만)",
+    "umi_bounds": [
+      2076.8385716724765,
+      92397.29244553197
+    ],
+    "genes_bounds": [
+      1098.5558656588173,
+      9510.800470213908
+    ],
+    "pct_mito_upper": 17.19689977110974,
+    "umi_low": 0,
+    "umi_high_doublet_suspect": 0,
+    "genes_low": 5,
+    "genes_high": 0,
+    "pct_mito_high": 87,
+    "umi_median": 13855.0,
+    "genes_median": 3233.0,
+    "pct_mito_median": 6.315086782376501
+  },
+  "filter": {
+    "cells_removed": 7013,
+    "cells_kept": 104432,
+    "perturbations_removed_lt_min_cells": {},
+    "min_cells_rule": 30
+  },
+  "bias": {
+    "n_control_cells": 11175,
+    "n_perturbations": {
+      "single": 105,
+      "double": 131
+    },
+    "cells_per_perturbation": {
+      "min": 51,
+      "median": 329.5,
+      "max": 1840,
+      "max_over_min": 36.07843137254902,
+      "cv": 0.6360789600479475
+    },
+    "top5_largest": {
+      "KLF1": 1840,
+      "BAK1": 1346,
+      "CEBPE": 1172,
+      "CEBPE_RUNX1T1": 1132,
+      "UBASH3B": 1131
+    },
+    "top5_smallest": {
+      "CBL_UBASH3A": 56,
+      "C3orf72_FOXL2": 55,
+      "CEBPB_CEBPA": 55,
+      "JUN_CEBPB": 54,
+      "JUN_CEBPA": 51
+    },
+    "gemgroup_cells": {
+      "1": 14042,
+      "2": 12921,
+      "3": 13357,
+      "4": 12353,
+      "5": 12315,
+      "6": 12969,
+      "7": 13199,
+      "8": 13276
+    },
+    "gemgroup_control_fraction": {
+      "1": 0.1076,
+      "2": 0.1084,
+      "3": 0.1032,
+      "4": 0.1083,
+      "5": 0.1005,
+      "6": 0.114,
+      "7": 0.1069,
+      "8": 0.107
+    },
+    "perturbation_x_gemgroup_chi2_p": 0.006625236408763661,
+    "perturbation_x_gemgroup_cramers_v": 0.049591174603090996,
+    "control_gemgroup_pseudobulk_min_pearson": 0.9974854754892448,
+    "control_gemgroup_deviation_l2": {
+      "1": 1.6646000146865845,
+      "2": 2.0590999126434326,
+      "3": 1.1686999797821045,
+      "4": 1.0657999515533447,
+      "5": 1.1332999467849731,
+      "6": 1.8725999593734741,
+      "7": 0.9925000071525574,
+      "8": 1.6627999544143677
+    }
+  },
+  "genes": {
+    "kept": 12310,
+    "rule": "세포 1% 이상 검출 또는 표적 유전자",
+    "n_targets": 108,
+    "targets_not_in_matrix": [
+      "KIAA1804"
+    ],
+    "target_aliases": {
+      "C19orf26": "CBARP",
+      "C3orf72": "FOXL2NB",
+      "KIAA1804": "MAP3K21"
+    }
+  },
+  "single_cell_pca_variance_ratio_top3": [
+    0.050436314195394516,
+    0.035932060331106186,
+    0.022582363337278366
+  ]
+}
