@@ -23,6 +23,7 @@ uv venv --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements-lock.txt   # 의존성까지 전부 고정한 목록(직접 쓰는 패키지만은 requirements.txt)
 .venv/Scripts/python.exe run_all.py            # 한 번 실행 + 검증
 .venv/Scripts/python.exe run_all.py --twice    # 두 번 실행해 재실행 일치까지 검증
+# 데이터를 프로젝트 밖에 둔 경우: PSV_DATA=<data 폴더> 를 앞에 붙여 실행함
 ```
 
 - 원본 h5ad(약 700MB)는 `step0_fetch.py`가 Zenodo에서 받고 MD5·SHA256을 확인함

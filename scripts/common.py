@@ -19,7 +19,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+# 큰 원본·중간 파일은 PSV_DATA 환경변수로 프로젝트 밖에 둘 수 있음(OneDrive 동기화 회피용)
+DATA = Path(os.environ["PSV_DATA"]) if os.environ.get("PSV_DATA") else ROOT / "data"
 FIG = ROOT / "figures"
 RES = ROOT / "results"
 FIG.mkdir(exist_ok=True)

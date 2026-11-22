@@ -16,7 +16,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 RES = ROOT / "results"
 sys.path.insert(0, str(ROOT / "scripts"))
-from common import split_targets  # noqa: E402
+from common import DATA, split_targets  # noqa: E402
 
 SPEC_MD5 = "c870e6967d91c017d9da827bab183cd6"
 SPEC_SHA = "efde6f5301fe256725dce1d980f37bd96a13481a9a16135515897368e631affc"
@@ -44,20 +44,20 @@ def load(name):
 
 
 def v01():
-    p = ROOT / "data" / "norman2019.h5ad"
+    p = DATA / "norman2019.h5ad"
     md5, sha = file_hash(p, "md5"), file_hash(p, "sha256")
     return md5 == SPEC_MD5 and sha == SPEC_SHA, f"md5={md5[:12]}…, sha256={sha[:12]}…"
 
 
 def v02():
     lock = json.load(open(ROOT / "locks" / "data_lock.json", encoding="utf-8"))
-    bad = [k for k, v in lock["genesets"].items() if file_hash(ROOT / "data" / "genesets" / v["file"], "sha256") != v["sha256"]]
+    bad = [k for k, v in lock["genesets"].items() if file_hash(DATA / "genesets" / v["file"], "sha256") != v["sha256"]]
     return not bad and len(lock["genesets"]) == 5, f"잠금 {len(lock['genesets'])}개, 불일치 {bad}"
 
 
 def v03():
     import anndata as ad
-    obs = ad.read_h5ad(ROOT / "data" / "norman2019_lognorm.h5ad", backed="r").obs
+    obs = ad.read_h5ad(DATA / "norman2019_lognorm.h5ad", backed="r").obs
     na = int(obs["perturbation"].isna().sum())
     mism = int(sum(len(split_targets(p)) != int(n) for p, n in zip(obs["perturbation"].astype(str), obs["nperts"])))
     return na == 0 and mism == 0, f"라벨 결측 {na}, nperts 불일치 {mism}"
