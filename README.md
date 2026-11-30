@@ -1,7 +1,7 @@
 # perturbseq-virtual-cell-lab
 
-K562 세포에서 유전자 하나·둘을 CRISPRa로 켠 Perturb-seq 데이터(Norman et al., Science 2019)를 다시 분석함.
-교란 반응 서명을 만들고, 단일 교란으로 이중 교란을 예측해 보고, 약물 서명(LINCS L1000)과 연결함.
+K562 세포에서 유전자 하나·둘을 CRISPRa로 켠 Perturb-seq 데이터(Norman et al., Science 2019)를 다시 분석했다.
+교란 반응 서명을 만들고, 단일 교란으로 이중 교란을 예측해 보고, 약물 서명(LINCS L1000)과 연결했다.
 
 ## 문서
 
@@ -16,7 +16,7 @@ K562 세포에서 유전자 하나·둘을 CRISPRa로 켠 Perturb-seq 데이터(
 
 ## 실행
 
-Windows, Python 3.12, CPU만 씀. 메모리 16GB에서 확인함.
+Windows, Python 3.12, CPU만 쓴다. 메모리 16GB에서 확인했다.
 
 ```bash
 uv venv --python 3.12 .venv
@@ -26,9 +26,9 @@ uv pip install --python .venv/Scripts/python.exe -r requirements-lock.txt   # �
 # 데이터를 프로젝트 밖에 둔 경우: PSV_DATA=<data 폴더> 를 앞에 붙여 실행함
 ```
 
-- 원본 h5ad(약 700MB)는 `step0_fetch.py`가 Zenodo에서 받고 MD5·SHA256을 확인함
-- 유전자 집합(Enrichr)은 `data/genesets/`에 저장하고 해시를 `locks/data_lock.json`에 기록함. 잠금 파일과 다른 파일이면 멈춤
-- 전체 1회 실행은 이 노트북(CPU 18스레드 중 4개 사용) 기준 약 15~20분 걸림
+- 원본 h5ad(약 700MB)는 `step0_fetch.py`가 Zenodo에서 받고 MD5·SHA256을 확인한다
+- 유전자 집합(Enrichr)은 `data/genesets/`에 저장하고 해시를 `locks/data_lock.json`에 기록한다. 잠금 파일과 다른 파일이면 멈춘다
+- 전체 1회 실행은 이 노트북(CPU 18스레드 중 4개 사용) 기준 약 15~20분 걸린다
 
 ## 구성
 

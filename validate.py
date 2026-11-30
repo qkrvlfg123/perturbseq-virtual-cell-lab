@@ -1,7 +1,7 @@
-"""SPEC.md 5절 검증 기준(V01~V11)을 확인하고 results/validation_report.md에 PASS/FAIL을 씀.
+"""SPEC.md 5절 검증 기준(V01~V11)을 확인하고 results/validation_report.md에 PASS/FAIL을 쓴다.
 
-기준값은 SPEC에서 실행 전에 정한 값을 그대로 씀. 실패하면 FAIL로 남기고 이유는 DECISIONS.md에 적음.
-하나라도 FAIL이면 종료 코드 1을 돌려줌.
+기준값은 SPEC에서 실행 전에 정한 값을 그대로 쓴다. 실패하면 FAIL로 남기고 이유는 DECISIONS.md에 적는다.
+하나라도 FAIL이면 종료 코드 1을 돌려준다.
 """
 import hashlib
 import json
@@ -26,7 +26,7 @@ results = []
 def check(cid, name, fn):
     try:
         ok, detail = fn()
-    except Exception as e:  # 검사 자체가 깨지면 FAIL로 기록함
+    except Exception as e:  # 검사 자체가 깨지면 FAIL로 기록한다
         ok, detail = False, f"검사 오류: {e!r}"
     results.append((cid, name, "PASS" if ok else "FAIL", detail))
 
@@ -99,7 +99,7 @@ def v09():
     resp_saved = pd.read_csv(RES / "response_genes.csv")["gene"].tolist()
     resp_re = lfc.loc[singles].var(axis=0).sort_values(ascending=False).index[:1000].tolist()
     same_resp = resp_saved == resp_re
-    # α를 '그 쌍을 뺀 나머지'로 독립 재계산함(반복문으로 직접 더하는 다른 구현)
+    # α를 '그 쌍을 뺀 나머지'로 독립 재계산한다(반복문으로 직접 더하는 다른 구현)
     alpha = pd.read_csv(RES / "step4_alpha_leave_one_pair_out.csv", index_col=0)["alpha"]
     pairs = alpha.index.tolist()
     vec = {d: (lfc.loc[d, resp_saved].to_numpy(),
@@ -133,7 +133,7 @@ def flatten(x, prefix=""):
 def v11():
     runs = sorted((RES / "runs").glob("run_*"), key=lambda p: int(p.name.split("_")[1]))
     if len(runs) < 2:
-        return False, "실행 스냅샷이 2개 미만임(python run_all.py --twice 필요)"
+        return False, "실행 스냅샷이 2개 미만(python run_all.py --twice 필요)"
     a, b = runs[-2], runs[-1]
     n_num, worst, diffs = 0, 0.0, []
     for f in sorted(a.glob("*.json")):
@@ -168,7 +168,7 @@ for cid, name, fn in [("V01", "원본 파일 무결성", v01), ("V02", "유전�
                       ("V10", "평가 설계 타당성", v10), ("V11", "재실행 일치", v11)]:
     check(cid, name, fn)
 
-lines = [f"# 검증 보고서", "", f"실행 시각: {datetime.now():%Y-%m-%d %H:%M}", "", "기준은 `SPEC.md` 5절에 실행 전에 정한 값임.", "",
+lines = [f"# 검증 보고서", "", f"실행 시각: {datetime.now():%Y-%m-%d %H:%M}", "", "기준은 `SPEC.md` 5절에 실행 전에 정한 값.", "",
          "| ID | 항목 | 결과 | 세부 |", "|---|---|---|---|"]
 lines += [f"| {c} | {n} | **{s}** | {d} |" for c, n, s, d in results]
 n_fail = sum(s == "FAIL" for *_, s, _ in results)
