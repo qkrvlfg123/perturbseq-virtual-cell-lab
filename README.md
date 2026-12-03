@@ -23,6 +23,7 @@ uv venv --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements-lock.txt   # 의존성까지 전부 고정한 목록(직접 쓰는 패키지만은 requirements.txt)
 .venv/Scripts/python.exe run_all.py            # 한 번 실행 + 검증
 .venv/Scripts/python.exe run_all.py --twice    # 두 번 실행해 재실행 일치까지 검증
+.venv/Scripts/python.exe validate_selftest.py  # 검증 기준이 실제로 걸러내는지 역방향 시험
 # 데이터를 프로젝트 밖에 둔 경우: PSV_DATA=<data 폴더> 를 앞에 붙여 실행함
 ```
 
@@ -42,7 +43,8 @@ scripts/
   step4_double_prediction.py 이중 교란 예측(기준선·천장), 유전 상호작용
   step5_drug_connectivity.py LINCS 약물 서명 연결성
 run_all.py                   전체 실행 + 스냅샷
-validate.py                  SPEC 검증 기준 확인
+validate.py                  SPEC 검증 기준 확인 (`--only V05` 로 하나만 판정 가능)
+validate_selftest.py         검증 기준을 일부러 어긋나게 해 FAIL 이 나오는지 확인
 figures/  results/  locks/
 ```
 

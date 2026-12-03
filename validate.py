@@ -2,6 +2,8 @@
 
 기준값은 SPEC에서 실행 전에 정한 값을 그대로 쓴다. 실패하면 FAIL로 남기고 이유는 DECISIONS.md에 적는다.
 하나라도 FAIL이면 종료 코드 1을 돌려준다.
+
+`--only V05,V07` 를 붙이면 그 기준만 판정하고 리포트 파일은 쓰지 않는다(validate_selftest.py 가 쓴다).
 """
 import hashlib
 import json
@@ -21,9 +23,13 @@ from common import DATA, split_targets  # noqa: E402
 SPEC_MD5 = "c870e6967d91c017d9da827bab183cd6"
 SPEC_SHA = "efde6f5301fe256725dce1d980f37bd96a13481a9a16135515897368e631affc"
 results = []
+# 일부만 판정할 때는 기존 리포트를 덮지 않는다
+ONLY = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
 
 
 def check(cid, name, fn):
+    if ONLY and cid not in ONLY:
+        return
     try:
         ok, detail = fn()
     except Exception as e:  # 검사 자체가 깨지면 FAIL로 기록한다
@@ -173,7 +179,8 @@ lines = [f"# 검증 보고서", "", f"실행 시각: {datetime.now():%Y-%m-%d %H
 lines += [f"| {c} | {n} | **{s}** | {d} |" for c, n, s, d in results]
 n_fail = sum(s == "FAIL" for *_, s, _ in results)
 lines += ["", f"PASS {len(results) - n_fail}개, FAIL {n_fail}개."]
-(RES / "validation_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+if ONLY is None:
+    (RES / "validation_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 for c, n, s, d in results:
     print(f"{c} {s:4s} {n}: {d}")
 sys.exit(1 if n_fail else 0)
