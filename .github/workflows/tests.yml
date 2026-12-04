@@ -5,6 +5,7 @@
 #   V04 LFC 결측 · V09 누수 규칙 — results/pseudobulk_lfc.parquet (82MB, 미커밋) 이 필요
 # 위 기준은 run_all.py 로 전체 실행을 한 로컬에서만 판정된다.
 # validate_selftest.py(역방향 시험)도 같은 parquet 를 요구해 CI 에서는 돌리지 않는다.
+# scripts/common.py 가 matplotlib 을 불러오므로 numpy·pandas 와 함께 고정 설치한다.
 name: tests
 
 on:
@@ -23,6 +24,6 @@ jobs:
           python-version: '3.12'
           cache: pip
       - name: 검증에 필요한 의존성만 설치
-        run: pip install numpy==2.5.5 pandas==3.1.1
+        run: pip install numpy==2.5.5 pandas==3.1.1 matplotlib==3.11.2
       - name: 커밋된 결과로 판정되는 기준 검증
         run: python validate.py --only V05,V06,V07,V08,V10,V11
