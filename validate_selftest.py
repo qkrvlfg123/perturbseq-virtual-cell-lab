@@ -139,6 +139,42 @@ def prepare(tmp):
     shutil.copytree(RES / "runs", tmp / "results" / "runs")
 
 
+# CI 가 돌리는 --only 목록. 여기서 고정해 두면 기준 ID 를 바꿀 때 이 시험이 먼저 깨진다.
+CI_ONLY = "V05,V06,V07,V08,V10,V11"
+
+
+def run_args(tmp, args):
+    """인자를 그대로 넘겨 돌리고 종료 코드를 돌려준다."""
+    r = subprocess.run([sys.executable, str(tmp / "validate.py"), *args], cwd=str(tmp),
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return r.returncode, r.stdout + r.stderr
+
+
+def coverage_cases(base, works):
+    """"검사를 안 돌렸는데 통과" 가 되는지 시험한다.
+
+    기준별 판정이 뒤집히는지(위 CASES)와 별개의 문제다. 2026-12-07 까지
+    validate.py --only V99 는 검사 0개로 종료 코드 0 이었다. CI 가 --only 로 돌리므로,
+    기준 ID 를 바꾸거나 오타를 내면 검사가 줄어든 채 초록으로 남았다.
+
+    대조(E00·E03)를 함께 둔다. 바꾸지 않은 상태가 0 으로 끝나는 것까지 봐야
+    "잡아낸다" 가 성립한다.
+    """
+    cases = [
+        ("E00 대조 - 있는 ID 하나", ["--only", "V05"], 0),
+        ("E01 없는 ID", ["--only", "V99"], 2),
+        ("E02 오타가 섞인 목록", ["--only", "V05,V0X"], 2),
+        (f"E03 대조 - CI 목록({CI_ONLY})", ["--only", CI_ONLY], 0),
+    ]
+    rows = []
+    for name, args, want in cases:
+        work = Path(tempfile.mkdtemp(prefix="psv_selftest_cov_"))
+        works.append(work)
+        shutil.copytree(base, work, dirs_exist_ok=True)
+        got, out = run_args(work, args)
+        rows.append((name, want, got, got == want, out))
+    return rows
+
 def run_only(tmp, cid):
     r = subprocess.run([sys.executable, str(tmp / "validate.py"), "--only", cid],
                        cwd=str(tmp), capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -170,11 +206,20 @@ def main():
         print(f"{'ID':4s} {'바꾼 내용':{width}s} {'원래':5s} {'바꾼 뒤':6s} 결과")
         for cid, desc, before, after, ok, out2 in rows:
             print(f"{cid:4s} {desc:{width}s} {before:5s} {after:6s} {'OK' if ok else '덮이지 않음'}")
+        cov = coverage_cases(base, works)
+        print("")
+        print("검사 범위와 종료 코드(기준별 판정과 별개)")
+        for name, want, got, ok, _ in cov:
+            print(f"  {name:38s} 기대 {want}  관측 {got}  {'OK' if ok else '어긋남'}")
+
         bad = [r for r in rows if not r[4]]
+        bad_cov = [c for c in cov if not c[3]]
         print(f"\n{len(rows)}개 중 {len(rows) - len(bad)}개가 기대대로 바뀜. 덮이지 않은 기준 {len(bad)}개.")
         for cid, desc, before, after, ok, out2 in bad:
             print(f"\n--- {cid} 출력 ---\n{out2[:1500]}")
-        return 1 if bad else 0
+        for name, want, got, ok, out in bad_cov:
+            print(f"\n--- {name} 출력 ---\n{out[:1000]}")
+        return 1 if (bad or bad_cov) else 0
     finally:
         shutil.rmtree(base, ignore_errors=True)
         for w in works:

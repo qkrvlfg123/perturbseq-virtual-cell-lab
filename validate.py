@@ -25,6 +25,7 @@ SPEC_SHA = "efde6f5301fe256725dce1d980f37bd96a13481a9a16135515897368e631affc"
 results = []
 # 일부만 판정할 때는 기존 리포트를 덮지 않는다
 ONLY = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
+ALL_IDS = []  # 아래에서 채운다. --only 로 받은 ID 가 실제로 있는지 확인하는 데 쓴다
 
 
 def check(cid, name, fn):
@@ -173,6 +174,19 @@ for cid, name, fn in [("V01", "원본 파일 무결성", v01), ("V02", "유전�
                       ("V07", "CRISPRa 작동", v07), ("V08", "서명 재현성", v08), ("V09", "누수 규칙", v09),
                       ("V10", "평가 설계 타당성", v10), ("V11", "재실행 일치", v11)]:
     check(cid, name, fn)
+    ALL_IDS.append(cid)
+
+# --only 로 받은 ID 가 하나도 안 돌았거나 그런 ID 가 없으면 조용히 통과하게 된다.
+# 고치기 전에는 validate.py --only V99 가 검사 0개로 종료 코드 0 이었다. CI 가 --only 로
+# 돌리므로, ID 를 바꾸거나 오타를 내면 검사가 줄어든 채 초록으로 남는다.
+if ONLY is not None:
+    unknown = [c for c in ONLY if c not in ALL_IDS]
+    if unknown:
+        print(f"--only 에 없는 기준 ID: {unknown} (있는 것: {ALL_IDS})")
+        sys.exit(2)
+if not results:
+    print("돌린 검사가 0개다. 검사하지 않은 것을 통과로 적지 않는다.")
+    sys.exit(2)
 
 lines = [f"# 검증 보고서", "", f"실행 시각: {datetime.now():%Y-%m-%d %H:%M}", "", "기준은 `SPEC.md` 5절에 실행 전에 정한 값.", "",
          "| ID | 항목 | 결과 | 세부 |", "|---|---|---|---|"]
