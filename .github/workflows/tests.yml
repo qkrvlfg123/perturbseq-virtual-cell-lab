@@ -27,3 +27,9 @@ jobs:
         run: pip install numpy==2.5.5 pandas==3.1.1 matplotlib==3.11.2
       - name: 커밋된 결과로 판정되는 기준 검증
         run: python validate.py --only V05,V06,V07,V08,V10,V11
+
+      - name: 문서 수치 대조 (README·SUMMARY 를 결과 파일과 맞춰 봄)
+        run: python check_doc_numbers.py
+
+      - name: 문서 수치 대조의 역방향 시험
+        run: python check_doc_numbers.py --selftest
