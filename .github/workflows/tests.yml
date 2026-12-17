@@ -1,11 +1,11 @@
-# 검증 기준 중 커밋된 결과 파일만으로 판정되는 6개를 자동 실행한다.
+# 검증 기준 중 커밋된 결과 파일만으로 판정되는 6개를 자동 실행합니다.
 #
 # 제외한 기준과 이유:
 #   V01 원본 파일 무결성 · V02 유전자 집합 무결성 · V03 라벨 결측 — data/ 의 원본이 필요
 #   V04 LFC 결측 · V09 누수 규칙 — results/pseudobulk_lfc.parquet (82MB, 미커밋) 이 필요
-# 위 기준은 run_all.py 로 전체 실행을 한 로컬에서만 판정된다.
-# validate_selftest.py(역방향 시험)도 같은 parquet 를 요구해 CI 에서는 돌리지 않는다.
-# scripts/common.py 가 matplotlib 을 불러오므로 numpy·pandas 와 함께 고정 설치한다.
+# 위 기준은 run_all.py 로 전체 실행을 한 로컬에서만 판정됩니다.
+# validate_selftest.py(역방향 시험)도 같은 parquet 를 요구해 CI 에서는 돌리지 않습니다.
+# scripts/common.py 가 matplotlib 을 불러오므로 numpy·pandas 와 함께 고정 설치합니다.
 name: tests
 
 on:

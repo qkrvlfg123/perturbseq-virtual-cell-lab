@@ -1,12 +1,12 @@
-"""문서 수치 대조의 역방향 시험: 일부러 틀리게 바꾸고 대조가 실패하는지 본다.
+"""문서 수치 대조의 역방향 시험: 일부러 틀리게 바꾸고 대조가 실패하는지 봅니다.
 
-통과만 확인하면 대조가 아무것도 보고 있지 않아도 모른다. 저장소를 임시 폴더로 복사해 한 군데씩
-바꾸고 `check_doc_numbers.py`를 돌려 **실패해야 할 때 실패하는지** 확인한다. 정규식이 느슨해
-엉뚱한 자리를 집는 경우를 이 시험이 잡는다(처음 쓴 소수 정규식 열세 개가 문장 끝 마침표까지
-집었고, 그것을 이 방식으로 찾았다).
+통과만 확인하면 대조가 아무것도 보고 있지 않아도 모릅니다. 저장소를 임시 폴더로 복사해 한 군데씩
+바꾸고 `check_doc_numbers.py`를 돌려 **실패해야 할 때 실패하는지** 확인합니다. 정규식이 느슨해
+엉뚱한 자리를 집는 경우를 이 시험이 잡습니다(처음 쓴 소수 정규식 열세 개가 문장 끝 마침표까지
+집었고, 그것을 이 방식으로 찾았습니다).
 
-잡혀야 하는 사례가 잡히지 않으면 종료 코드 1을 돌려준다. 잡히지 않는 것이 맞는 사례는 근거를
-적어 둔다(결과 파일에 출처가 없는 자리).
+잡혀야 하는 사례가 잡히지 않으면 종료 코드 1을 돌려줍니다. 잡히지 않는 것이 맞는 사례는 근거를
+적어 둡니다(결과 파일에 출처가 없는 자리).
 
     python check_doc_numbers.py --selftest
 """
@@ -22,13 +22,13 @@ COPY = ["README.md", "SUMMARY.md", "check_doc_numbers.py", "check_doc_numbers_se
 
 
 def sub(rel, old, new):
-    """파일에서 문자열 하나를 바꾼다. 그 문자열이 정확히 한 번 나와야 한다."""
+    """파일에서 문자열 하나를 바꿉니다. 그 문자열이 정확히 한 번 나와야 합니다."""
     def apply(d):
         f = d / rel
         text = f.read_text(encoding="utf-8")
         n = text.count(old)
         if n != 1:
-            raise AssertionError(f"{rel} 에서 '{old[:30]}' 이 {n}번 나온다(1번이어야 바꿀 수 있다)")
+            raise AssertionError(f"{rel} 에서 '{old[:30]}' 이 {n}번 나옵니다(1번이어야 바꿀 수 있습니다)")
         f.write_text(text.replace(old, new), encoding="utf-8", newline="\n")
     return apply
 
@@ -97,9 +97,9 @@ CASES = [
      sub("README.md", "약 700MB", "대략 700메가"), True),
     ("C27", "대조 불가로 선언한 값 자체(원본 파일 크기)",
      sub("README.md", "약 700MB", "약 900MB"), False),
-    # 결과 파일에 출처가 없다고 선언한 자리다. 바꿔도 걸리지 않는 것이 맞다.
+    # 결과 파일에 출처가 없다고 선언한 자리입니다. 바꿔도 걸리지 않는 것이 맞습니다.
     ("C28", "실행 시간", sub("README.md", "약 15~20분", "약 5~10분"), False),
-    # 컴퓨터마다 다른 값이라 결과 파일에 없다.
+    # 컴퓨터마다 다른 값이라 결과 파일에 없습니다.
 ]
 
 
@@ -135,9 +135,9 @@ def main():
 
     expected = sum(1 for c in CASES if c[3])
     caught_n = sum(1 for r in results if r[2])
-    print(f"\n{len(CASES)}개 중 {caught_n}개를 대조가 잡아냈다(잡혀야 하는 것 {expected}개). 기대와 다른 사례 {wrong}개.")
+    print(f"\n{len(CASES)}개 중 {caught_n}개를 대조가 잡아냈습니다(잡혀야 하는 것 {expected}개). 기대와 다른 사례 {wrong}개.")
     if wrong:
-        print("기대와 다른 사례가 있다. 대조가 보고 있어야 할 것을 놓치고 있다. (종료 코드 1)")
+        print("기대와 다른 사례가 있습니다. 대조가 보고 있어야 할 것을 놓치고 있습니다. (종료 코드 1)")
         return 1
     return 0
 

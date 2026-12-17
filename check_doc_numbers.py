@@ -1,14 +1,14 @@
-"""README.md와 SUMMARY.md에 적은 숫자를 results/의 결과 파일과 대조한다.
+"""README.md와 SUMMARY.md에 적은 숫자를 results/의 결과 파일과 대조합니다.
 
-두 문서의 수치는 results/*.json 과 results/validation_report.md 의 값을 글로 옮겨 적은 것이다.
-분석을 다시 돌리거나 기준을 고치고 문서를 그대로 두면 두 곳이 어긋난 채 남는다.
+두 문서의 수치는 results/*.json 과 results/validation_report.md 의 값을 글로 옮겨 적은 것입니다.
+분석을 다시 돌리거나 기준을 고치고 문서를 그대로 두면 두 곳이 어긋난 채 남습니다.
 
 대조 방식: "그 숫자가 문서 어딘가에 있는지"가 아니라 항목별로 **같은 자리를 뽑아** 실제 값과
-비교한다. 한 수치가 두 문서에 적혀 있으면 둘 다 뽑아 서로 같은지도 본다.
+비교합니다. 한 수치가 두 문서에 적혀 있으면 둘 다 뽑아 서로 같은지도 봅니다.
 
-하나라도 어긋나면 종료 코드 1을 돌려준다. 결과 파일에 출처가 없어 대조할 수 없는 자리는
-UNCHECKABLE 에 근거를 적어 선언하고 통과로 세지 않는다. 근거 없이 건너뛴 자리가 있으면
-종료 코드 2를 돌려준다.
+하나라도 어긋나면 종료 코드 1을 돌려줍니다. 결과 파일에 출처가 없어 대조할 수 없는 자리는
+UNCHECKABLE 에 근거를 적어 선언하고 통과로 세지 않습니다. 근거 없이 건너뛴 자리가 있으면
+종료 코드 2를 돌려줍니다.
 
     python check_doc_numbers.py
     python check_doc_numbers.py --selftest   # 일부러 틀리게 바꾸고 이 대조가 실패하는지
@@ -41,7 +41,7 @@ RD, SM = "README.md", "SUMMARY.md"
 
 
 def both(pattern, summary_pattern=None):
-    """같은 수치가 두 문서에 적혀 있을 때. 문장이 다르면 정규식을 따로 준다."""
+    """같은 수치가 두 문서에 적혀 있을 때. 문장이 다르면 정규식을 따로 줍니다."""
     return [(RD, pattern), (SM, summary_pattern or pattern)]
 
 
@@ -50,17 +50,17 @@ def only(doc, pattern):
 
 
 def extract(places):
-    """문서에서 같은 자리를 뽑는다. 여러 문서·여러 군데에 적혀 있으면 모두 같아야 한다."""
+    """문서에서 같은 자리를 뽑습니다. 여러 문서·여러 군데에 적혀 있으면 모두 같아야 합니다."""
     found = []
     for doc, pattern in places:
         hits = re.findall(pattern, read_text(doc))
         if not hits:
-            raise LookupError(f"{doc} 에서 이 자리를 찾지 못했다: {pattern}")
+            raise LookupError(f"{doc} 에서 이 자리를 찾지 못했습니다: {pattern}")
         for h in hits:
             found.append("|".join(h) if isinstance(h, tuple) else h)
     uniq = sorted(set(found))
     if len(uniq) > 1:
-        raise LookupError(f"같은 자리의 값이 문서 안에서 서로 다르다: {' / '.join(uniq)}")
+        raise LookupError(f"같은 자리의 값이 문서 안에서 서로 다릅니다: {' / '.join(uniq)}")
     return uniq[0]
 
 
@@ -69,30 +69,30 @@ def metric(method, key="r_all"):
 
 
 def report_counts():
-    """검증 보고서에서 PASS·FAIL 수를 센다. 표의 줄을 직접 세고 꼬리말과 맞춰 본다."""
+    """검증 보고서에서 PASS·FAIL 수를 셉니다. 표의 줄을 직접 세고 꼬리말과 맞춰 봅니다."""
     rows = re.findall(r"\| V\d+[a-z]? \| [^|]+ \| \*\*(PASS|FAIL)\*\* \|", REPORT)
     if not rows:
-        raise LookupError("검증 보고서에서 기준 줄을 찾지 못했다")
+        raise LookupError("검증 보고서에서 기준 줄을 찾지 못했습니다")
     n_pass, n_fail = rows.count("PASS"), rows.count("FAIL")
     tail = re.search(r"PASS (\d+)개, FAIL (\d+)개", REPORT)
     if not tail:
-        raise LookupError("검증 보고서 꼬리말을 찾지 못했다")
+        raise LookupError("검증 보고서 꼬리말을 찾지 못했습니다")
     if (int(tail.group(1)), int(tail.group(2))) != (n_pass, n_fail):
-        raise LookupError(f"보고서 표({n_pass}/{n_fail})와 꼬리말({tail.group(1)}/{tail.group(2)})이 다르다")
+        raise LookupError(f"보고서 표({n_pass}/{n_fail})와 꼬리말({tail.group(1)}/{tail.group(2)})이 다릅니다")
     return n_pass, n_fail
 
 
 def selftest_counts():
-    """역방향 시험의 사례 수와 그중 잡혀야 하는 수를 소스에서 센다.
+    """역방향 시험의 사례 수와 그중 잡혀야 하는 수를 소스에서 셉니다.
 
     실제로 돌려 읽지 않는 이유: 그 시험이 사례마다 저장소를 복사해 이 대조를 다시 돌리므로,
-    여기서 실행하면 서로를 부르는 꼴이 된다.
+    여기서 실행하면 서로를 부르는 꼴이 됩니다.
     """
     text = read_text("check_doc_numbers_selftest.py")
     ids = re.findall(r'\("C\d\d"', text)
     declared_false = len(re.findall(r"\), False\),", text))
     if not ids:
-        raise LookupError("역방향 시험에서 사례를 세지 못했다")
+        raise LookupError("역방향 시험에서 사례를 세지 못했습니다")
     return len(ids), len(ids) - declared_false
 
 
@@ -145,22 +145,22 @@ CLAIMS = [
     ("양성 대조 순위", only(SM, r"tamibarotene (\d+)위, AM-580 (\d+)위"),
      lambda: f"{retinoid_rank('CEBPE [고유]', 'Tamibarotene')}|{retinoid_rank('CEBPE [고유]', 'AM-580')}"),
     ("약물 서명 수", only(SM, r"/ ([\d,]+)개"), lambda: f"{S5['n_drugs']:,}"),
-    # 이 대조 자체를 설명하는 수치도 자리로 둔다. 항목을 늘리고 문서를 안 고치면 어긋나므로.
+    # 이 대조 자체를 설명하는 수치도 자리로 둡니다. 항목을 늘리고 문서를 안 고치면 어긋나므로.
     ("대조 자리 수", only(RD, r"대조 (\d+)자리"), lambda: str(len(CLAIMS) + len(UNCHECKABLE))),
     ("역방향 사례 수", only(RD, r"역방향 (\d+)가지"), lambda: str(selftest_counts()[0])),
     ("역방향 검출 수", only(RD, r"(\d+)가지 중 (\d+)가지가 잡히고"),
      lambda: "{}|{}".format(*selftest_counts())),
 ]
 
-# 결과 파일에 출처가 없어 대조할 수 없는 자리. 통과로 세지 않는다.
+# 결과 파일에 출처가 없어 대조할 수 없는 자리. 통과로 세지 않습니다.
 UNCHECKABLE = [
     ("원본 파일 크기", only(RD, r"약 (\d+)MB"),
-     "내려받는 h5ad 크기는 결과 파일에 적히지 않는다. 실제로 내려받아 봐야 안다. "
-     "무결성은 md5·sha256 으로 확인하므로 크기를 따로 적어 두지는 않았다."),
-    ("실행 시간", only(RD, r"약 (\d+)~\d+분 걸린다"),
-     "실행 시간은 컴퓨터마다 다르고 결과 파일에 적히지 않는다. 실제로 돌려 봐야 안다."),
+     "내려받는 h5ad 크기는 결과 파일에 적히지 않습니다. 실제로 내려받아 봐야 압니다. "
+     "무결성은 md5·sha256 으로 확인하므로 크기를 따로 적어 두지는 않았습니다."),
+    ("실행 시간", only(RD, r"약 (\d+)~\d+분 걸립니다"),
+     "실행 시간은 컴퓨터마다 다르고 결과 파일에 적히지 않습니다. 실제로 돌려 봐야 압니다."),
     ("메모리", only(RD, r"메모리 (\d+)GB"),
-     "확인에 쓴 컴퓨터의 사양이고 결과 파일에 적히지 않는다."),
+     "확인에 쓴 컴퓨터의 사양이고 결과 파일에 적히지 않습니다."),
 ]
 
 
@@ -170,13 +170,13 @@ def run():
         try:
             written, real = extract(places), actual()
             rows.append((name, "통과" if written == real else "어긋남", f"문서 {written} / 실제 {real}"))
-        except Exception as e:  # 자리를 못 찾은 것도 어긋남으로 센다(문장이 바뀐 것이므로)
+        except Exception as e:  # 자리를 못 찾은 것도 어긋남으로 셉니다(문장이 바뀐 것이므로)
             rows.append((name, "어긋남", str(e)))
     for name, places, reason in UNCHECKABLE:
         try:
             written = extract(places)
             if not (reason or "").strip():
-                rows.append((name, "미선언", f"문서 {written} — 대조할 수 없는 근거가 적혀 있지 않다"))
+                rows.append((name, "미선언", f"문서 {written} — 대조할 수 없는 근거가 적혀 있지 않습니다"))
             else:
                 rows.append((name, "대조 불가", f"문서 {written} — {reason}"))
         except Exception as e:
@@ -192,10 +192,10 @@ def run():
     print(f"\n{len(rows) - len(bad) - len(pend) - len(undecl)}/{len(rows)} 통과, "
           f"어긋남 {len(bad)}개, 대조 불가 {len(pend)}개(근거를 적어 선언한 자리)")
     if bad:
-        print("문서와 실제가 어긋났다. 실제 값이 맞으면 문서를 고치고, 문서가 맞으면 결과 파일을 확인한다. (종료 코드 1)")
+        print("문서와 실제가 어긋났습니다. 실제 값이 맞으면 문서를 고치고, 문서가 맞으면 결과 파일을 확인합니다. (종료 코드 1)")
         return 1
     if undecl:
-        print("근거 없이 대조를 건너뛴 자리가 있다. 검사를 끝낸 것이 아니다. (종료 코드 2)")
+        print("근거 없이 대조를 건너뛴 자리가 있습니다. 검사를 끝낸 것이 아닙니다. (종료 코드 2)")
         return 2
     return 0
 

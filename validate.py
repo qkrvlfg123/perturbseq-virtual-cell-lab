@@ -1,9 +1,9 @@
-"""SPEC.md 5절 검증 기준(V01~V11)을 확인하고 results/validation_report.md에 PASS/FAIL을 쓴다.
+"""SPEC.md 5절 검증 기준(V01~V11)을 확인하고 results/validation_report.md에 PASS/FAIL을 씁니다.
 
-기준값은 SPEC에서 실행 전에 정한 값을 그대로 쓴다. 실패하면 FAIL로 남기고 이유는 DECISIONS.md에 적는다.
-하나라도 FAIL이면 종료 코드 1을 돌려준다.
+기준값은 SPEC에서 실행 전에 정한 값을 그대로 씁니다. 실패하면 FAIL로 남기고 이유는 DECISIONS.md에 적습니다.
+하나라도 FAIL이면 종료 코드 1을 돌려줍니다.
 
-`--only V05,V07` 를 붙이면 그 기준만 판정하고 리포트 파일은 쓰지 않는다(validate_selftest.py 가 쓴다).
+`--only V05,V07` 를 붙이면 그 기준만 판정하고 리포트 파일은 쓰지 않습니다(validate_selftest.py 가 씁니다).
 """
 import hashlib
 import json
@@ -23,9 +23,9 @@ from common import DATA, split_targets  # noqa: E402
 SPEC_MD5 = "c870e6967d91c017d9da827bab183cd6"
 SPEC_SHA = "efde6f5301fe256725dce1d980f37bd96a13481a9a16135515897368e631affc"
 results = []
-# 일부만 판정할 때는 기존 리포트를 덮지 않는다
+# 일부만 판정할 때는 기존 리포트를 덮지 않습니다
 ONLY = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
-ALL_IDS = []  # 아래에서 채운다. --only 로 받은 ID 가 실제로 있는지 확인하는 데 쓴다
+ALL_IDS = []  # 아래에서 채웁니다. --only 로 받은 ID 가 실제로 있는지 확인하는 데 씁니다
 
 
 def check(cid, name, fn):
@@ -33,7 +33,7 @@ def check(cid, name, fn):
         return
     try:
         ok, detail = fn()
-    except Exception as e:  # 검사 자체가 깨지면 FAIL로 기록한다
+    except Exception as e:  # 검사 자체가 깨지면 FAIL로 기록합니다
         ok, detail = False, f"검사 오류: {e!r}"
     results.append((cid, name, "PASS" if ok else "FAIL", detail))
 
@@ -106,7 +106,7 @@ def v09():
     resp_saved = pd.read_csv(RES / "response_genes.csv")["gene"].tolist()
     resp_re = lfc.loc[singles].var(axis=0).sort_values(ascending=False).index[:1000].tolist()
     same_resp = resp_saved == resp_re
-    # α를 '그 쌍을 뺀 나머지'로 독립 재계산한다(반복문으로 직접 더하는 다른 구현)
+    # α를 '그 쌍을 뺀 나머지'로 독립 재계산합니다(반복문으로 직접 더하는 다른 구현)
     alpha = pd.read_csv(RES / "step4_alpha_leave_one_pair_out.csv", index_col=0)["alpha"]
     pairs = alpha.index.tolist()
     vec = {d: (lfc.loc[d, resp_saved].to_numpy(),
@@ -176,16 +176,16 @@ for cid, name, fn in [("V01", "원본 파일 무결성", v01), ("V02", "유전�
     check(cid, name, fn)
     ALL_IDS.append(cid)
 
-# --only 로 받은 ID 가 하나도 안 돌았거나 그런 ID 가 없으면 조용히 통과하게 된다.
-# 고치기 전에는 validate.py --only V99 가 검사 0개로 종료 코드 0 이었다. CI 가 --only 로
-# 돌리므로, ID 를 바꾸거나 오타를 내면 검사가 줄어든 채 초록으로 남는다.
+# --only 로 받은 ID 가 하나도 안 돌았거나 그런 ID 가 없으면 조용히 통과하게 됩니다.
+# 고치기 전에는 validate.py --only V99 가 검사 0개로 종료 코드 0 이었습니다. CI 가 --only 로
+# 돌리므로, ID 를 바꾸거나 오타를 내면 검사가 줄어든 채 초록으로 남습니다.
 if ONLY is not None:
     unknown = [c for c in ONLY if c not in ALL_IDS]
     if unknown:
         print(f"--only 에 없는 기준 ID: {unknown} (있는 것: {ALL_IDS})")
         sys.exit(2)
 if not results:
-    print("돌린 검사가 0개다. 검사하지 않은 것을 통과로 적지 않는다.")
+    print("돌린 검사가 0개입니다. 검사하지 않은 것을 통과로 적지 않습니다.")
     sys.exit(2)
 
 lines = [f"# 검증 보고서", "", f"실행 시각: {datetime.now():%Y-%m-%d %H:%M}", "", "기준은 `SPEC.md` 5절에 실행 전에 정한 값.", "",

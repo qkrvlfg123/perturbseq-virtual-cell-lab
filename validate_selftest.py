@@ -1,12 +1,12 @@
-"""검증 도구의 역방향 시험. 기준의 "검증 도구 자체를 검증함" 항목에 해당한다.
+"""검증 도구의 역방향 시험. 기준의 "검증 도구 자체를 검증함" 항목에 해당합니다.
 
 하는 일
-    1. 검증에 쓰이는 파일(결과 표·요약 JSON·잠금 파일·실행 스냅샷)과 코드를 임시 폴더로 복사한다
-    2. 기준마다 값을 하나씩 일부러 어긋나게 바꾼다
-    3. 임시 폴더에서 `validate.py --only <ID>` 를 돌려 PASS 가 FAIL 로 바뀌는지 확인한다
+    1. 검증에 쓰이는 파일(결과 표·요약 JSON·잠금 파일·실행 스냅샷)과 코드를 임시 폴더로 복사합니다
+    2. 기준마다 값을 하나씩 일부러 어긋나게 바꿉니다
+    3. 임시 폴더에서 `validate.py --only <ID>` 를 돌려 PASS 가 FAIL 로 바뀌는지 확인합니다
 
-바뀌지 않는 항목은 그 기준이 아무것도 걸러내지 못한다는 뜻이므로 종료 코드 1로 끝난다.
-원본 results/ 는 바꾸지 않는다. 원본 h5ad 는 읽기만 한다(V01·V03 은 비교 쪽을 바꿔 시험한다).
+바뀌지 않는 항목은 그 기준이 아무것도 걸러내지 못한다는 뜻이므로 종료 코드 1로 끝납니다.
+원본 results/ 는 바꾸지 않습니다. 원본 h5ad 는 읽기만 합니다(V01·V03 은 비교 쪽을 바꿔 시험합니다).
 
 사용법:  .venv/Scripts/python.exe validate_selftest.py
 필요한 것: 한 번 이상의 전체 실행 결과(results/pseudobulk_lfc.parquet 포함)
@@ -35,7 +35,7 @@ COPY_RESULT_FILES = [
 
 # --- 기준을 깨뜨리는 방법 ---
 def break_v01(tmp):
-    """원본 파일 해시 기대값을 다른 값으로 바꾼다(원본 700MB 를 건드리지 않고 비교 쪽을 시험)."""
+    """원본 파일 해시 기대값을 다른 값으로 바꿉니다(원본 700MB 를 건드리지 않고 비교 쪽을 시험)."""
     p = tmp / "validate.py"
     p.write_text(p.read_text(encoding="utf-8").replace(
         'SPEC_MD5 = "c870e6967d91c017d9da827bab183cd6"', 'SPEC_MD5 = "0" * 32'), encoding="utf-8")
@@ -49,7 +49,7 @@ def break_v02(tmp):
 
 
 def break_v03(tmp):
-    """교란 이름을 표적으로 나누는 함수를 고장 낸다 → nperts 와 어긋난 세포가 생겨야 한다."""
+    """교란 이름을 표적으로 나누는 함수를 고장 냅니다 → nperts 와 어긋난 세포가 생겨야 합니다."""
     p = tmp / "scripts" / "common.py"
     src = p.read_text(encoding="utf-8")
     src = src.replace('    return [g for g in pert.split("_") if g and g != "ctrl"]',
@@ -92,7 +92,7 @@ def break_v08(tmp):
 
 
 def break_v09(tmp):
-    """반응 유전자 목록을 바꿔치기한다 → 단일 교란만으로 재현되지 않아야 한다."""
+    """반응 유전자 목록을 바꿔치기한다 → 단일 교란만으로 재현되지 않아야 합니다."""
     p = tmp / "results" / "response_genes.csv"
     g = pd.read_csv(p)
     g["gene"] = g["gene"].iloc[::-1].to_numpy()
@@ -139,26 +139,26 @@ def prepare(tmp):
     shutil.copytree(RES / "runs", tmp / "results" / "runs")
 
 
-# CI 가 돌리는 --only 목록. 여기서 고정해 두면 기준 ID 를 바꿀 때 이 시험이 먼저 깨진다.
+# CI 가 돌리는 --only 목록. 여기서 고정해 두면 기준 ID 를 바꿀 때 이 시험이 먼저 깨집니다.
 CI_ONLY = "V05,V06,V07,V08,V10,V11"
 
 
 def run_args(tmp, args):
-    """인자를 그대로 넘겨 돌리고 종료 코드를 돌려준다."""
+    """인자를 그대로 넘겨 돌리고 종료 코드를 돌려줍니다."""
     r = subprocess.run([sys.executable, str(tmp / "validate.py"), *args], cwd=str(tmp),
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     return r.returncode, r.stdout + r.stderr
 
 
 def coverage_cases(base, works):
-    """"검사를 안 돌렸는데 통과" 가 되는지 시험한다.
+    """"검사를 안 돌렸는데 통과" 가 되는지 시험합니다.
 
-    기준별 판정이 뒤집히는지(위 CASES)와 별개의 문제다. 2026-12-07 까지
-    validate.py --only V99 는 검사 0개로 종료 코드 0 이었다. CI 가 --only 로 돌리므로,
-    기준 ID 를 바꾸거나 오타를 내면 검사가 줄어든 채 초록으로 남았다.
+    기준별 판정이 뒤집히는지(위 CASES)와 별개의 문제입니다. 2026-12-07 까지
+    validate.py --only V99 는 검사 0개로 종료 코드 0 이었습니다. CI 가 --only 로 돌리므로,
+    기준 ID 를 바꾸거나 오타를 내면 검사가 줄어든 채 초록으로 남았습니다.
 
-    대조(E00·E03)를 함께 둔다. 바꾸지 않은 상태가 0 으로 끝나는 것까지 봐야
-    "잡아낸다" 가 성립한다.
+    대조(E00·E03)를 함께 둡니다. 바꾸지 않은 상태가 0 으로 끝나는 것까지 봐야
+    "잡아냅니다" 가 성립합니다.
     """
     cases = [
         ("E00 대조 - 있는 ID 하나", ["--only", "V05"], 0),
@@ -185,7 +185,7 @@ def run_only(tmp, cid):
 def main():
     missing = [n for n in COPY_RESULT_FILES if not (RES / n).exists()]
     if missing:
-        print("먼저 run_all.py 로 전체 실행이 필요하다. 없는 파일:", missing)
+        print("먼저 run_all.py 로 전체 실행이 필요합니다. 없는 파일:", missing)
         return 1
     base = Path(tempfile.mkdtemp(prefix="psv_selftest_base_"))
     works = []
